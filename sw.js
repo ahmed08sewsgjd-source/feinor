@@ -1,10 +1,12 @@
 /* Feinor service worker — offline shell only. Video files never touch this. */
-const CACHE = 'feinor-v2';
+const CACHE = 'feinor-v3';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
-  './app.js',
+  './app1.js',
+  './app2.js',
+  './app3.js',
   './sounds.js',
   './manifest.webmanifest',
   './icon-192.png',
