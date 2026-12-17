@@ -151,7 +151,6 @@ function bindIntake() {
   const input = $('#fileInput');
   const drop = $('#drop');
 
-  drop.addEventListener('click', () => input.click());
   input.addEventListener('change', () => { if (input.files && input.files[0]) takeFile(input.files[0]); });
 
   ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => {
