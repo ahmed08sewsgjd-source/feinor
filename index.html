@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Feinor · فينور — من الفيديو الخام للمشهد</title>
-<meta name="description" content="فينور: حط الفيديو الخام، جاوب ٤ أسئلة، واطلع بفريم مرجعي لكل لقطة، shot list، وصوتيات جاهزة للتحميل. كل حاجة بتشتغل على موبايلك، الفيديو مش بيترفع لأي سيرفر.">
+<title>Feinor · فينور — خطة مونتاج من الفيديو الخام</title>
+<meta name="description" content="فينور: حط الفيديو الخام، جاوب ٤ أسئلة، واطلع بخطة مونتاج مشهد بمشهد: فريم مرجعي، تعليمات مونتاج، مؤثرات بصرية وصوتية بالتوقيت، قصّات على النبضة، وهوك لأول ٣ ثواني. كله على جهازك.">
 <meta name="theme-color" content="#0A0807">
 <meta name="color-scheme" content="dark">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=3">
+<link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
 
@@ -26,13 +26,21 @@
     <span class="mark">F</span>
     <div><b>فينور</b><small>FEINOR</small></div>
   </div>
-  <button id="installBtn" class="ghost" type="button">ثبّت التطبيق</button>
+  <div class="bar-actions">
+    <button id="projectsBtn" class="ghost" type="button">مشاريعي</button>
+    <button id="installBtn" class="ghost" type="button">ثبّت</button>
+  </div>
 </header>
 
 <main>
-  <section class="hero">
-    <h1>من الفيديو الخام… <span>للمشهد اللي في دماغك</span></h1>
-    <p>حط الفيديو، جاوب ٤ أسئلة، واطلع بمشهد مفكوك لقطات: فريم مرجعي لكل لقطة، shot list جاهز، وصوتيات ومراجع تحت كل لقطة.</p>
+  <section class="hero" id="heroSection">
+    <h1>من الفيديو الخام… <span>لخطة مونتاج تنفّذها</span></h1>
+    <p>حط الفيديو، جاوب ٤ أسئلة، ويطلعلك المشهد مشهد بمشهد: فريم مرجعي، تعليمات مونتاج، نص على الشاشة، مؤثرات بصرية وصوتية بالتوقيت، قصّات على النبضة، وهوك لأول ٣ ثواني.</p>
+
+    <label class="field">
+      <span>اسم المشروع</span>
+      <input id="projectName" type="text" inputmode="text" placeholder="مثال: ريلز رمضان — نسخة ١" maxlength="60">
+    </label>
 
     <label id="drop" class="drop" aria-label="اختار فيديو">
       <input id="fileInput" class="drop-input" type="file" accept="video/*">
@@ -67,20 +75,34 @@
     </div>
 
     <div class="actions">
-      <button id="startBtn" class="primary" type="button">ابدأ تفكيك المشهد</button>
+      <button id="startBtn" class="primary" type="button">حلّل واعمل خطة المونتاج</button>
     </div>
   </section>
 
   <section id="progressSection" class="card" hidden>
-    <h2 id="progTitle">بفكّك المشهد…</h2>
+    <h2 id="progTitle">بحلّل المشهد…</h2>
     <div class="bar-track"><i id="progBar"></i></div>
     <p id="progText" class="sub"></p>
   </section>
 
   <section id="scenesSection" hidden>
     <div id="summary" class="card summary"></div>
+    <div id="hookSection"></div>
+    <div id="beatSection" class="card"></div>
     <div id="timeline" class="timeline"></div>
     <div id="sceneList"></div>
+    <div id="exportBar" class="card export"></div>
+  </section>
+
+  <section id="projectsSection" hidden>
+    <div class="card">
+      <div class="top">
+        <h2>مشاريعي</h2>
+        <button class="ghost small" id="closeProjects" type="button">رجوع</button>
+      </div>
+      <p class="sub">المشاريع محفوظة على جهازك، بتفضل بعد ما تقفل الصفحة.</p>
+    </div>
+    <div id="projectList"></div>
   </section>
 </main>
 
@@ -103,7 +125,9 @@
   </div>
 </div>
 
-<script src="./sounds.js?v=3"></script>
-<script src="./app.js?v=3"></script>
+<script src="./sounds.js?v=5"></script>
+<script src="./app1.js?v=5"></script>
+<script src="./app2.js?v=5"></script>
+<script src="./app3.js?v=5"></script>
 </body>
 </html>
