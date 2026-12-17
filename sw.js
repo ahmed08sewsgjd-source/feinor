@@ -1,5 +1,5 @@
 /* Feinor service worker — offline shell only. Video files never touch this. */
-const CACHE = 'feinor-v1';
+const CACHE = 'feinor-v2';
 const SHELL = [
   './',
   './index.html',
@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
   // same-origin assets: cache first
   if (url.origin === location.origin) {
     e.respondWith(
-      caches.match(req).then(hit => hit || fetch(req).then(res => {
+      caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
