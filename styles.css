@@ -369,5 +369,8 @@ select.mini{appearance:none;padding-inline-end:22px;
   .scene{page-break-inside:avoid}
   .plan-row,.sil,.hook-card .recipe{background:#f7f7f7;border-color:#ddd}
   .plan-key,.plan-val,.plan-val .t,.plan-val .v,.desc,.shot-line,.scene-time,.scene-dur,h1,h2,h3,h4{color:#111!important}
+  .no-print,.sfx .play,.sfx .dl,select,#installBtn,#projectsBtn{display:none!important}
+  .sfx{background:#fafafa;border-color:#ddd}
+  .scene{break-inside:avoid;margin-bottom:14px}
   .summary .stat,.pill{border-color:#ddd;background:#fafafa;color:#111}
 }
