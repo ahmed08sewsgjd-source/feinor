@@ -131,7 +131,7 @@ function sceneHtml(s, p) {
     </div>`).join('');
 
   const vfx = s.vfx.length
-    ? s.vfx.map(v => `<li>${v.name} · <span class="t">${tc(v.from)} → ${tc(v.to)}</span> · <span class="v">${v.strength}</span></li>`).join('')
+    ? s.vfx.map(v => `<li>${v.name} · <span class="t">${tcMs(v.from)} → ${tcMs(v.to)}</span> · <span class="v">${v.strength}</span></li>`).join('')
     : '<li>مفيش مؤثر بصري محتاج يتضاف هنا.</li>';
 
   return `
@@ -158,14 +158,14 @@ function sceneHtml(s, p) {
     <div class="att">
       <div class="plan">
         <div class="plan-row"><div class="plan-key">المونتاج</div><div class="plan-val"><ul>${s.instructions.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
-        <div class="plan-row"><div class="plan-key">النص</div><div class="plan-val">«${s.text.text}»<br><span class="v">${s.text.style}</span><br>يظهر <span class="t">${tc(s.text.timing.in)}</span> ويختفي <span class="t">${tc(s.text.timing.out)}</span></div></div>
+        <div class="plan-row"><div class="plan-key">النص</div><div class="plan-val">«${s.text.text}»<br><span class="v">${s.text.style}</span><br>يظهر <span class="t">${tcMs(s.text.timing.in)}</span> ويختفي <span class="t">${tcMs(s.text.timing.out)}</span></div></div>
         <div class="plan-row"><div class="plan-key">بصري</div><div class="plan-val"><ul>${vfx}</ul></div></div>
-        <div class="plan-row"><div class="plan-key">الموسيقى</div><div class="plan-val"><span class="t">${tc(s.music.in)} → ${tc(s.music.out)}</span><br><span class="v">${s.music.note}</span></div></div>
+        <div class="plan-row"><div class="plan-key">الموسيقى</div><div class="plan-val"><span class="t">${tcMs(s.music.in)} → ${tcMs(s.music.out)}</span><br><span class="v">${s.music.note}</span></div></div>
         <div class="plan-row tip"><div class="plan-key">نصيحة</div><div class="plan-val">${s.tip}</div></div>
       </div>
     </div>
 
-    <div class="att">
+    <div class="att no-print">
       <h4>عدّل اللقطة</h4>
       <div class="row">
         <select class="mini" data-edit="framing" data-scene="${i}">${framingOpts}</select>
@@ -173,7 +173,7 @@ function sceneHtml(s, p) {
       </div>
     </div>
 
-    <div class="att">
+    <div class="att no-print">
       <h4>الصور</h4>
       <div class="row">
         <button class="mini gold" data-dl-frame="${i}">تحميل الفريم</button>
@@ -187,7 +187,7 @@ function sceneHtml(s, p) {
       ${sounds}
     </div>
 
-    <div class="att">
+    <div class="att no-print">
       <h4>لينكات</h4>
       <div class="row">
         <a class="mini" href="https://mixkit.co/free-sound-effects/${s.sounds[0].cat}/" target="_blank" rel="noopener">أصوات ${CAT_AR[s.sounds[0].cat] || s.sounds[0].cat} ↗</a>
