@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Feinor · فينور — من الفيديو الخام للمشهد</title>
+<meta name="description" content="فينور: حط الفيديو الخام، جاوب ٤ أسئلة، واطلع بفريم مرجعي لكل لقطة، shot list، وصوتيات جاهزة للتحميل. كل حاجة بتشتغل على موبايلك، الفيديو مش بيترفع لأي سيرفر.">
+<meta name="theme-color" content="#0A0807">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Feinor">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">
+    <span class="mark">F</span>
+    <div><b>فينور</b><small>FEINOR</small></div>
+  </div>
+  <button id="installBtn" class="ghost" type="button">ثبّت التطبيق</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>من الفيديو الخام… <span>للمشهد اللي في دماغك</span></h1>
+    <p>حط الفيديو، جاوب ٤ أسئلة، واطلع بمشهد مفكوك لقطات: فريم مرجعي لكل لقطة، shot list جاهز، وصوتيات ومراجع تحت كل لقطة.</p>
+
+    <div id="drop" class="drop" role="button" tabindex="0" aria-label="اختار فيديو">
+      <input id="fileInput" type="file" accept="video/*" hidden>
+      <div class="drop-ico">▶</div>
+      <b>حط الفيديو هنا</b>
+      <span>أو دوس تختار من الموبايل</span>
+      <small>الفيديو بيفضل على جهازك — مفيش رفع لأي سيرفر</small>
+    </div>
+
+    <div id="fileMeta" class="filemeta" hidden></div>
+  </section>
+
+  <section id="setupSection" class="card setup" hidden>
+    <h2>إعداد المشهد</h2>
+    <p class="sub">٤ اختيارات، وبتتحفظ عشان تستخدمها في الفيديو اللي بعده.</p>
+
+    <div class="q" data-key="style">
+      <h3>الستايل</h3>
+      <div class="chips" id="chips-style"></div>
+    </div>
+    <div class="q" data-key="audience">
+      <h3>لمين؟</h3>
+      <div class="chips" id="chips-audience"></div>
+    </div>
+    <div class="q" data-key="length">
+      <h3>الطول</h3>
+      <div class="chips" id="chips-length"></div>
+    </div>
+    <div class="q" data-key="tone">
+      <h3>النبرة</h3>
+      <div class="chips" id="chips-tone"></div>
+    </div>
+
+    <div class="actions">
+      <button id="startBtn" class="primary" type="button">ابدأ تفكيك المشهد</button>
+    </div>
+  </section>
+
+  <section id="progressSection" class="card" hidden>
+    <h2 id="progTitle">بفكّك المشهد…</h2>
+    <div class="bar-track"><i id="progBar"></i></div>
+    <p id="progText" class="sub"></p>
+  </section>
+
+  <section id="scenesSection" hidden>
+    <div id="summary" class="card summary"></div>
+    <div id="timeline" class="timeline"></div>
+    <div id="sceneList"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <b>FEINOR</b><br>
+  كل حاجة بتتحسب على جهازك. الصوتيات من Mixkit (مجانية بترخيص Mixkit).
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-inner">
+    <h3>ثبّت فينور على الشاشة</h3>
+    <ol>
+      <li>افتح الرابط في Chrome على الأندرويد.</li>
+      <li>دوس على النقط التلاتة (⋮) فوق على اليمين.</li>
+      <li>اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li>
+    </ol>
+    <button id="sheetClose" class="primary" type="button">تمام</button>
+  </div>
+</div>
+
+<script src="./sounds.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
